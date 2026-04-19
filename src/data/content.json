@@ -14,19 +14,19 @@
         "id": 1,
         "title": "Point of Sale",
         "description": "Fast and reliable billing system",
-        "image": "https://via.placeholder.com/200"
+        "image": "/images/pos.png"
       },
       {
         "id": 2,
         "title": "Self-service",
         "description": "Let customers order themselves",
-        "image": "https://via.placeholder.com/200"
+        "image": "/images/self.png"
       },
       {
         "id": 3,
         "title": "Kitchen Management",
         "description": "Manage kitchen operations efficiently",
-        "image": "https://via.placeholder.com/200"
+        "image": "/images/kitchen.png"
       }
     ]
   }
