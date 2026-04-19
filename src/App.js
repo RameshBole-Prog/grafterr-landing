@@ -1,7 +1,13 @@
 import HeroSection from "./sections/HeroSection";
+import FeaturesSection from "./sections/FeaturesSection";
 
 function App() {
-  return <HeroSection />;
+  return (
+    <>
+      <HeroSection />
+      <FeaturesSection />
+    </>
+  );
 }
 
 export default App;

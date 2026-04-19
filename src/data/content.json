@@ -4,5 +4,30 @@
     "headlineGradient": "technology provider",
     "subheadline": "Empowering restaurants with modern tools",
     "cta": "Get Started"
+  },
+  "featuresSection": {
+    "title": "We help you",
+    "titleAccent": "grow your business",
+    "subtitle": "All-in-one platform for restaurants",
+    "products": [
+      {
+        "id": 1,
+        "title": "Point of Sale",
+        "description": "Fast and reliable billing system",
+        "image": "https://via.placeholder.com/200"
+      },
+      {
+        "id": 2,
+        "title": "Self-service",
+        "description": "Let customers order themselves",
+        "image": "https://via.placeholder.com/200"
+      },
+      {
+        "id": 3,
+        "title": "Kitchen Management",
+        "description": "Manage kitchen operations efficiently",
+        "image": "https://via.placeholder.com/200"
+      }
+    ]
   }
 }

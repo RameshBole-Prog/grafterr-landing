@@ -6,3 +6,8 @@ export const fetchHeroContent = async () => {
   await delay(1200);
   return content.hero;
 };
+
+export const fetchFeaturesContent = async () => {
+  await delay(1200);
+  return content.featuresSection;
+};
