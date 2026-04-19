@@ -1,5 +1,7 @@
+import HeroSection from "./sections/HeroSection";
+
 function App() {
-  return <h1>Grafterr Landing Page</h1>;
+  return <HeroSection />;
 }
 
 export default App;
