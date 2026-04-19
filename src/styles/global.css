@@ -91,3 +91,56 @@ body {
   padding: 10px;
   cursor: pointer;
 }
+
+.skeleton {
+  background: #eee;
+  border-radius: 8px;
+  animation: pulse 1.2s infinite ease-in-out;
+}
+
+.skeleton-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.error-box {
+  text-align: center;
+  padding: 20px;
+}
+
+.retry-btn {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.retry-btn:hover {
+  background: #333;
+}

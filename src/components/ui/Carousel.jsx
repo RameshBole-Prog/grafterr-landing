@@ -1,49 +1,88 @@
 import { useCarousel } from "../../hooks/useCarousel";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 export default function Carousel({ items }) {
-    const [itemsPerView, setItemsPerView] = useState(1);
+  const [itemsPerView, setItemsPerView] = useState(1);
 
-    useEffect(() => {
-        const updateView = () => {
-            if (window.innerWidth >= 1024) {
-                setItemsPerView(3);
-            } else if (window.innerWidth >= 768) {
-                setItemsPerView(2);
-            } else {
-                setItemsPerView(1);
-            }
-        };
+  // 👉 Swipe refs
+  const touchStartX = useRef(0);
+  const touchEndX = useRef(0);
 
-        updateView();
-        window.addEventListener("resize", updateView);
+  useEffect(() => {
+    const updateView = () => {
+      if (window.innerWidth >= 1024) {
+        setItemsPerView(3);
+      } else if (window.innerWidth >= 768) {
+        setItemsPerView(2);
+      } else {
+        setItemsPerView(1);
+      }
+    };
 
-        return () => window.removeEventListener("resize", updateView);
-    }, []);
+    updateView();
+    window.addEventListener("resize", updateView);
 
-    const maxIndex = Math.max(items.length - itemsPerView, 0);
-    const { index, next, prev } = useCarousel(maxIndex + 1);
-    
-    return (
-        <div className="carousel">
-            <button onClick={prev}>‹</button>
+    return () => window.removeEventListener("resize", updateView);
+  }, []);
 
-            <div className="carousel-window">
-                <div
-                    className="carousel-track"
-                    style={{
-                        transform: `translateX(-${index * (100 / itemsPerView)}%)`,
-                    }}
-                >
-                    {items.map((item, i) => (
-                        <div className="carousel-item" key={i}>
-                            {item}
-                        </div>
-                    ))}
-                </div>
+  const maxIndex = Math.max(items.length - itemsPerView, 0);
+  const { index, next, prev } = useCarousel(maxIndex + 1);
+
+  // 👉 Swipe logic
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchMove = (e) => {
+    touchEndX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    const diff = touchStartX.current - touchEndX.current;
+
+    if (diff > 50) {
+      next(); // swipe left
+    } else if (diff < -50) {
+      prev(); // swipe right
+    }
+  };
+
+  return (
+    <div className="carousel">
+      
+      {/* 👉 Disable when at start */}
+      <button onClick={prev} disabled={index === 0}>
+        ‹
+      </button>
+
+      <div
+        className="carousel-window"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
+        <div
+          className="carousel-track"
+          style={{
+            transform: `translateX(-${index * (100 / itemsPerView)}%)`,
+          }}
+        >
+          {items.map((item, i) => (
+            <div className="carousel-item" key={i}>
+              {item}
             </div>
-
-            <button onClick={next}>›</button>
+          ))}
         </div>
-    );
+      </div>
+
+      {/* 👉 Disable when at end */}
+      <button
+        onClick={next}
+        disabled={index >= maxIndex}
+      >
+        ›
+      </button>
+
+    </div>
+  );
 }

@@ -1,33 +1,51 @@
 {
-  "hero": {
-    "headlinePrefix": "We are a",
-    "headlineGradient": "technology provider",
-    "subheadline": "Empowering restaurants with modern tools",
-    "cta": "Get Started"
-  },
-  "featuresSection": {
-    "title": "We help you",
-    "titleAccent": "grow your business",
-    "subtitle": "All-in-one platform for restaurants",
-    "products": [
-      {
-        "id": 1,
-        "title": "Point of Sale",
-        "description": "Fast and reliable billing system",
-        "image": "/images/pos.png"
-      },
-      {
-        "id": 2,
-        "title": "Self-service",
-        "description": "Let customers order themselves",
-        "image": "/images/self.png"
-      },
-      {
-        "id": 3,
-        "title": "Kitchen Management",
-        "description": "Manage kitchen operations efficiently",
-        "image": "/images/kitchen.png"
-      }
-    ]
-  }
+    "hero": {
+        "headlinePrefix": "We are a",
+        "headlineGradient": "technology provider",
+        "subheadline": "Empowering restaurants with modern tools",
+        "cta": "Get Started"
+    },
+    "featuresSection": {
+        "title": "We help you",
+        "titleAccent": "grow your business",
+        "subtitle": "All-in-one platform for restaurants",
+        "products": [
+            {
+                "id": 1,
+                "title": "Point of Sale",
+                "description": "Fast and reliable billing system",
+                "image": "/images/pos.png"
+            },
+            {
+                "id": 2,
+                "title": "Self-service",
+                "description": "Let customers order themselves",
+                "image": "/images/self.png"
+            },
+            {
+                "id": 3,
+                "title": "Kitchen Management",
+                "description": "Manage kitchen operations efficiently",
+                "image": "/images/kitchen.png"
+            },
+            {
+                "id": 4,
+                "title": "Online Ordering",
+                "description": "Enable customers to order online easily",
+                "image": "/images/online.png"
+            },
+            {
+                "id": 5,
+                "title": "Analytics",
+                "description": "Track performance and sales insights",
+                "image": "/images/analytics.png"
+            },
+            {
+                "id": 6,
+                "title": "Inventory Management",
+                "description": "Manage stock and supplies efficiently",
+                "image": "/images/inventory.png"
+            }
+        ]
+    }
 }
